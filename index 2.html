@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Belina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* Body and Gradient */
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  overflow-x:hidden;
+  background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+}
+
+/* Container for swipeable pages */
+#pages {
+  display:flex;
+  width:300%;
+  height:100vh;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Each Page */
+.page {
+  flex:0 0 100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  font-size:22px;
+  padding:20px;
+  text-align:center;
+  position:relative;
+}
+
+/* Headings */
+h1 { font-size: 45px; margin-bottom:20px; }
+h2 { font-size:28px; margin-bottom:15px; }
+
+/* Floating hearts */
+.heart {
+  position:absolute;
+  font-size:24px;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity:1; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity:0; }
+}
+
+/* Buttons for navigation */
+.nav-button {
+  position:absolute;
+  bottom:40px;
+  padding:15px 30px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  background:#ff3366;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff99aa;
+  transition: all 0.3s ease;
+}
+
+.nav-button:hover {
+  background:#ff0033;
+  box-shadow:0 0 30px #ff66aa;
+}
+
+/* Left/Right positioning */
+#prev { left:20px; }
+#next { right:20px; }
+
+</style>
+</head>
+<body>
+
+<div id="pages">
+  <!-- Page 1 -->
+  <div class="page" style="background: linear-gradient(to bottom, #ff758c, #ff9aa2);">
+    <h1>💖 Happy Valentine's Day 💖</h1>
+    <h2>My Perfect Wife Belina 🌹</h2>
+    <p>Swipe to see your special messages ❤️</p>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" style="background: linear-gradient(to bottom, #ff9a9e, #fad0c4);">
+    <h1>🌸 You are my heart 🌸</h1>
+    <p>Every moment with you is magical ✨</p>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" style="background: linear-gradient(to bottom, #ffb199, #ff758c);">
+    <h1>💍 Forever & Always 💍</h1>
+    <p>Belina, you are my joy, my love, my everything ❤️</p>
+  </div>
+</div>
+
+<!-- Navigation Buttons -->
+<button id="prev" class="nav-button">← Prev</button>
+<button id="next" class="nav-button">Next →</button>
+
+<script>
+// Floating hearts
+for(let i=0;i<25;i++){
+  let heart=document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML='💖';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(20+Math.random()*30)+'px';
+  heart.style.animationDuration=(5+Math.random()*5)+'s';
+  heart.style.animationDelay=Math.random()*5+'s';
+  document.body.appendChild(heart);
+}
+
+// Swipeable pages logic
+let currentPage = 0;
+const pages = document.getElementById('pages');
+
+document.getElementById('next').addEventListener('click',()=>{
+  if(currentPage<2) currentPage++;
+  pages.style.transform = `translateX(-${currentPage*100}%)`;
+});
+
+document.getElementById('prev').addEventListener('click',()=>{
+  if(currentPage>0) currentPage--;
+  pages.style.transform = `translateX(-${currentPage*100}%)`;
+});
+
+// Optional: swipe gestures for iPhone
+let startX=0;
+pages.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+pages.addEventListener('touchend', e => {
+  let endX = e.changedTouches[0].clientX;
+  if(startX-endX>50 && currentPage<2) currentPage++; // swipe left
+  if(endX-startX>50 && currentPage>0) currentPage--; // swipe right
+  pages.style.transform = `translateX(-${currentPage*100}%)`;
+});
+</script>
+
+</body>
+</html>
